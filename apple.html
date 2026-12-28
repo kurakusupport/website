@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>一般社団法人くらくサポート | HIGデザイン版</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;700;800&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #F5E8A0;
+            --secondary-color: #1F2A30;
+            --bg-color: #FFFCF3;
+            --card-bg: #FFFCF3;
+        }
+
+        body {
+            font-family: 'M PLUS Rounded 1c', sans-serif;
+            background-color: var(--bg-color);
+            color: #4A4A4A;
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+            -webkit-text-size-adjust: 100%;
+        }
+
+        .lang-switch {
+            background: #FFFCF3;
+            padding: 12px 10px;
+            text-align: center;
+            border-bottom: 1px solid #1F2A3026;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .lang-switch a {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 0.9rem;
+            border: 2px solid var(--primary-color);
+            padding: 8px 15px;
+            border-radius: 25px;
+            display: inline-block;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 15px auto;
+            background-color: var(--card-bg);
+            padding: 25px 15px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(31,42,48, 0.1);
+            box-sizing: border-box;
+        }
+
+        header {
+            text-align: center;
+            padding: 40px 20px;
+            background: linear-gradient(135deg, #F5E8A0 0%, #FFFCF3 100%);
+            border-bottom: 4px solid var(--primary-color);
+        }
+
+        h1 {
+            color: var(--primary-color);
+            text-align: center;
+            font-size: 1.6rem;
+            margin: 0;
+            line-height: 1.3;
+        }
+
+        .section-title {
+            font-size: 1.3rem;
+            color: var(--secondary-color);
+            border-bottom: 3px solid var(--primary-color);
+            display: inline-block;
+            margin: 40px 0 20px 0;
+        }
+
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin-top: 10px;
+        }
+
+        .card {
+            background: #FFFCF3;
+            border: 2px solid #1F2A3026;
+            border-radius: 15px;
+            padding: 20px;
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .card:hover {
+            border-color: var(--primary-color);
+            transform: translateY(-3px);
+        }
+
+        .card .icon {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .card h3 {
+            margin: 0 0 10px 0;
+            font-size: 1.1rem;
+            color: var(--secondary-color);
+            line-height: 1.4;
+        }
+
+        .card p {
+            font-size: 0.9rem;
+            text-align: left;
+            margin: 0;
+        }
+
+        .profile-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+
+        .profile-table th,
+        .profile-table td {
+            border: 1px solid #F5E8A0;
+            padding: 12px;
+            text-align: left;
+            font-size: 0.95rem;
+        }
+
+        .profile-table th {
+            background-color: #FFFCF3;
+            width: 30%;
+        }
+
+        @media (max-width: 480px) {
+
+            .profile-table th,
+            .profile-table td {
+                display: block;
+                width: 100%;
+            }
+
+            .profile-table th {
+                border-bottom: none;
+                padding-bottom: 5px;
+                font-size: 0.85rem;
+                color: var(--primary-color);
+            }
+
+            .profile-table td {
+                padding-top: 0;
+                font-weight: bold;
+            }
+        }
+
+        .gov-category {
+            margin-top: 25px;
+            font-weight: bold;
+            color: var(--secondary-color);
+            border-left: 4px solid var(--primary-color);
+            padding-left: 10px;
+            font-size: 1.1rem;
+        }
+
+        .gov-item {
+            background: #FFFCF3;
+            border: 1px solid #1F2A3026;
+            margin: 8px 0;
+            padding: 12px 15px;
+            border-radius: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .gov-item a {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: bold;
+            border: 1px solid var(--primary-color);
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-size: 0.85rem;
+        }
+
+        #activities ul {
+            list-style: none;
+            padding-left: 1em;
+            margin: 10px 0 0;
+        }
+
+        #activities li {
+            text-indent: -1em;
+            margin-bottom: 12px;
+            line-height: 1.8;
+        }
+
+        .site-footer {
+            background-color: #FFFCF3;
+            border-top: 4px solid var(--primary-color);
+            padding: 30px 10px;
+            margin-top: 50px;
+            text-align: center;
+        }
+
+        .footer-nav {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .footer-nav a {
+            text-decoration: none;
+            color: var(--secondary-color);
+            font-weight: bold;
+            font-size: 0.9rem;
+            padding: 10px 15px;
+            border: 1px solid #1F2A3026;
+            border-radius: 25px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: #4A4A4A;
+            font-size: 0.8rem;
+        }
+    #support,#services{margin-top:36px;padding:clamp(16px,4vw,32px);border-radius:20px}#support{background:#FFFCF3;border:1px solid #1F2A3026}#support .section-title,#services .section-title{display:block;border:0;margin:0 0 20px;line-height:1.45;font-size:clamp(1.3rem,4vw,1.65rem)}#support .section-title:before,#services .section-title:before{display:block;font-size:.72rem;letter-spacing:.18em;margin-bottom:8px}#support .section-title:before{content:"WHO WE SUPPORT";color:#1F2A30}#support .grid-container{display:flex;flex-direction:column;gap:0}#support .card{display:grid;grid-template-columns:52px minmax(0,1fr);column-gap:14px;align-items:center;text-align:left;background:transparent;border:0;border-bottom:1px solid #1F2A3026;border-radius:0;padding:17px 0}#support .card:last-child{border-bottom:0}#support .card .icon{grid-row:1 / 3;display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:#FFFCF3;font-size:1.5rem;margin:0}#support .card h3{margin:0 0 5px;color:#1F2A30}#support .card h3 br{display:none}#support .card p{grid-column:2;line-height:1.75}#support .card:hover,#services .card:hover{transform:none}#services{background:#F5E8A0;color:#1F2A30}#services .section-title{color:#1F2A30}#services .section-title:before{content:"WHAT WE DO";color:#1F2A30}#services .grid-container{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;counter-reset:service}#services .card{counter-increment:service;position:relative;text-align:left;background:#FFFCF3;border:0;border-radius:14px;padding:22px 18px;color:#1F2A30}#services .card:before{content:"0" counter(service);display:block;color:#1F2A30;font-size:.8rem;letter-spacing:.12em;font-weight:700;margin-bottom:12px}#services .card .icon{position:absolute;right:16px;top:14px;font-size:1.65rem;margin:0}#services .card h3{color:#1F2A30;font-size:1.08rem}#services .card p{line-height:1.75}@media(max-width:520px){#services .grid-container{grid-template-columns:1fr}#support .card{grid-template-columns:44px minmax(0,1fr);gap:4px 10px}#support .card .icon{width:40px;height:40px;font-size:1.25rem}}
+    </style>
+<style id="kuraku-brand-2026">:root{--brand-bg:#FFFCF3;--brand-title:#1F2A30;--brand-yellow:#F5E8A0;--brand-orange:#DFA16D;--brand-body:#4A4A4A}body{background-color:#FFFCF3;color:#4A4A4A}h1,h2,h3,h4,a{color:#1F2A30}a:focus-visible,summary:focus-visible{outline:3px solid #DFA16D;outline-offset:3px}.section-title,.map-category{background:#F5E8A0;color:#1F2A30;padding:.35em .65em;border-radius:8px;border-color:#F5E8A0}.card p,.article,.content{color:#4A4A4A}.site-footer,footer{background:#FFFCF3;color:#4A4A4A}.lang-switch a,.footer-nav a,.gov-item a,.back-link{color:#1F2A30;border-color:#F5E8A0}.purpose-box::before,.month-label,.tag,.month-col{color:#1F2A30!important}.tag-admin{border:1px dashed #1F2A30}.tag-biennial{border:2px solid #1F2A30}.item::before{color:#DFA16D}header{position:relative;isolation:isolate;overflow:hidden;background:#F5E8A0;padding:60px 20px;border:0}header:after{content:"";position:absolute;width:26px;height:26px;background:#DFA16D;border-radius:50%;top:20px;right:12%;z-index:-1}header h1{color:#1F2A30;font-size:clamp(1.7rem,5vw,2.5rem)}#support{background:#FFFCF3;border:1px solid #1F2A3026}#support .section-title,#services .section-title{color:#1F2A30;background:transparent;padding:0}#support .section-title:before,#services .section-title:before{color:#1F2A30}#support .card .icon{background:#F5E8A0}#support .card h3,#services .card h3{color:#1F2A30}#services{background:#F5E8A0;color:#1F2A30}#services .card{background:#FFFCF3;color:#4A4A4A}#services .card:before{color:#1F2A30;border-left:4px solid #DFA16D;padding-left:6px}#activities a[href="activities.html"]{display:inline-block;background:#F5E8A0;color:#1F2A30!important;padding:12px 18px;border-radius:25px;text-decoration:none}#activities a[href="activities.html"]:after{content:" →";border-bottom:3px solid #DFA16D}.gov-category,.profile-table th{background:#F5E8A0;color:#1F2A30}</style><style id="kuraku-natural-modern">header{background:#FFFCF3;border-bottom:3px solid #F5E8A0}.section-title,.map-category{background:transparent;border:0;border-left:5px solid #DFA16D;padding:.25em .65em;color:#1F2A30}#services{background:#F5E8A0}#support .section-title,#services .section-title{border-left:5px solid #DFA16D;padding-left:.65em}.card,.map-item{background:#FFFCF3}.lang-switch{background:#FFFCF3}.container{box-shadow:0 8px 28px #1F2A3009}a:hover{text-decoration:underline}</style><style>#support .related{grid-column:1/-1;text-align:left;border-top:1px solid #e8dfc9;padding-top:12px;margin-top:12px;color:#4A4A4A}#support .related ul{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:8px 0}#support .related a{display:inline-block;padding:6px 10px;background:#FFFCF3;border:1px solid #e8dfc9;border-radius:8px;color:#1F2A30;text-decoration:underline} .program-list{margin-top:24px}.program-list details,.history-fold{background:white;border:1px solid #e8dfc9;border-radius:10px;padding:14px;margin:10px 0}.program-list summary,.history-fold summary{cursor:pointer;font-weight:bold;color:#1F2A30}.program-list details:target{border:2px solid #DFA16D}#mission{margin-top:24px}#upcoming a{color:#1F2A30}#support .card{background:white!important}</style><style id="inline-activity-layout">
+#support .support-list{list-style:none;padding:8px 18px;margin:0;background:#FFF7DB;border-radius:12px}
+#support .support-list li{position:relative;padding:15px 0 15px 26px;border-bottom:1px solid #E4DCC4}
+#support .support-list li:last-child{border-bottom:0}
+#support .support-list li:before{content:"✓";position:absolute;left:0;top:14px;color:#9D592B;font-weight:800}
+#support .support-list h3{font-size:1.05rem;margin:0 0 6px;line-height:1.5}
+#support .support-list p{margin:0;line-height:1.75;font-size:.95rem}
+.support-bridge{margin:24px 0 0;line-height:1.75}
+.program-list{margin-top:16px}.program-list h3{margin:0 0 12px}
+.program-list details,.history-fold,.inline-fold{padding:0;background:#FFFCF3;border:1px solid #E4DCC4;border-radius:12px;margin:10px 0;overflow:hidden}
+.program-list summary,.history-fold summary,.inline-fold>summary,.archive-content details>summary{list-style:none;cursor:pointer;font-weight:700;font-size:1rem;color:#1F2A30;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px;background:#FFF7DB;min-height:24px}
+summary::-webkit-details-marker{display:none}
+.program-list summary:after,.history-fold summary:after,.inline-fold>summary:after,.archive-content details>summary:after{content:"＋";flex-shrink:0;color:#9D592B;font-size:1.3rem;line-height:1}
+.program-list details[open]>summary:after,.history-fold[open]>summary:after,.inline-fold[open]>summary:after,.archive-content details[open]>summary:after{content:"−"}
+.program-list details>p{margin:0;padding:12px 16px 0;line-height:1.8}.program-list details>p:last-child{padding-bottom:16px}
+.history-fold>h3,.history-fold>ul{margin-left:16px!important;margin-right:16px!important}
+.history-fold>ul:last-child{margin-bottom:16px!important}
+.fold-content{padding:clamp(12px,3vw,24px);min-width:0}.load-fallback{margin:0}.fold-content a{color:#1F2A30;text-decoration:underline}
+.schedule-year{margin:0 0 16px;font-weight:700;color:#1F2A30}
+.schedule-periods{display:grid;gap:0;margin:0;padding:0;list-style:none}
+.schedule-periods li{display:grid;grid-template-columns:minmax(0,120px) minmax(0,1fr);gap:12px;padding:16px 0;border-bottom:1px solid #E4DCC4}
+.schedule-periods li:last-child{border:0}
+.schedule-month{font-size:1.05rem;font-weight:800;color:#1F2A30;align-self:start;border-left:4px solid #DFA16D;padding-left:10px}
+.schedule-periods dl,.schedule-periods dd{margin:0}.schedule-periods dt{font-size:.85rem;font-weight:700;margin:0 0 2px;color:#4A4A4A}
+.schedule-periods dd+dt{margin-top:9px}.schedule-periods .tag{background:#F5E8A0;padding:2px 6px;border-radius:4px;font-size:.84em}
+.archive-content{--ink:#1F2A30;--green:#F5E8A0;--muted:#4A4A4A;--paper:#FFFCF3;--line:#1F2A3026;--accent:#DFA16D;overflow-wrap:anywhere}
+.archive-content *{box-sizing:border-box}
+.archive-content section{border-top:1px solid #E4DCC4;padding-top:14px;margin-top:20px}
+.archive-content h2{font-size:1.15rem;margin:0 0 12px;color:#1F2A30}
+.archive-content h3{font-size:1.02rem;margin:18px 0 6px}
+.archive-content .note{border-left:3px solid #DFA16D;padding-left:12px;font-size:.9rem}
+.archive-content .stats,.archive-content .programs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.archive-content .stat,.archive-content .program{border:1px solid #E4DCC4;background:#FFF7DB;padding:12px;border-radius:10px}
+.archive-content .program h3{margin-top:0}.archive-content .stat span{display:block;font-size:.85rem}
+.archive-content .stat strong{display:block;font-size:1.8rem;color:#1F2A30}.archive-content .stat small{font-size:.85rem}
+.archive-content .timeline{border-left:2px solid #E4DCC4;padding-left:12px}
+.archive-content details{border:1px solid #E4DCC4;border-radius:10px;margin-top:12px;overflow:hidden}
+#activities .archive-content ul{list-style:disc;padding-left:1.2em;margin:10px 0}
+#activities .archive-content li{text-indent:0;margin-bottom:8px}
+.archive-content table{width:100%;border-collapse:collapse;table-layout:fixed;overflow-wrap:anywhere}
+.archive-content th,.archive-content td{padding:.65rem .4rem;border-bottom:1px solid #E4DCC4;text-align:left;vertical-align:top}
+.archive-content thead{background:#F5E8A0}
+.calendar-feature{margin:1.5rem 0;padding:clamp(.7rem,3vw,1.4rem);background:#FFFCF3;border:1px solid #1F2A3026;border-radius:16px}.cal-intro{display:flex;align-items:center;justify-content:space-between;gap:.8rem;flex-wrap:wrap}.cal-kicker{font-size:.7rem;letter-spacing:.15em;color:#1F2A30;font-weight:700}.cal-intro h4{font-size:1.15rem;margin:.2rem 0}.cal-intro p{font-size:.82rem;margin:0;color:#4A4A4A}.cal-total strong{display:block;font-size:2.7rem;line-height:1;color:#1F2A30}.cal-total span{font-size:.75rem}.cal-legend{display:flex;align-items:center;gap:.5rem;font-size:.78rem;margin:1rem 0}.cal-legend i{width:12px;height:12px;border-radius:4px;background:#F5E8A0}.year-overview{display:grid;grid-template-columns:repeat(18,minmax(0,1fr));gap:3px}.month-bar{text-align:center;min-width:0}.bar-track{display:flex;height:54px;background:#1F2A3026;border-radius:4px;align-items:flex-end;overflow:hidden}.bar-track i{display:block;width:100%;background:#F5E8A0;border-radius:4px}.month-bar small{font-size:.65rem;letter-spacing:0}.year-labels{display:grid;grid-template-columns:8fr 10fr;font-size:.75rem;color:#4A4A4A;text-align:center}.year-labels span+span{border-left:1px solid #1F2A3026}.calendar-details{background:#FFFCF3}.calendar-year{margin:1rem 1rem .5rem;color:#1F2A30}.calendar-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:.7rem;padding:.7rem}.mini-cal{border:1px solid #1F2A3026;border-radius:10px;padding:.65rem}.mini-cal h4{margin:0 0 .5rem;font-size:1.25rem;display:flex;align-items:baseline;gap:.15rem}.mini-cal h4 small{font-size:.75rem}.mini-cal h4 span{margin-left:auto;font-size:.75rem;color:#4A4A4A}.cal-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px;text-align:center;font-size:.72rem;letter-spacing:0}.cal-grid span{aspect-ratio:1;display:grid;place-items:center;border-radius:5px}.cal-grid .weekday{color:#4A4A4A;font-size:.65rem}.cal-grid .marked{background:#F5E8A0;color:#1F2A30;font-weight:bold}@media(max-width:400px){.year-overview{gap:2px}.month-bar small{font-size:.58rem}.timeline{padding-left:.85rem}.timeline h3:before{left:-1.26rem}}.calendar-2026 .cal-legend{flex-wrap:wrap}.calendar-2026 .study-key,.study-bar{background:#DFA16D!important}.cal-grid .study-mark{background:#DFA16D;color:#1F2A30;font-weight:bold}.cal-grid .both{background:linear-gradient(135deg,#F5E8A0 50%,#DFA16D 50%);color:#1F2A30;font-weight:bold}.overview-2026{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:.4rem}.bar-pair{display:grid;grid-template-columns:1fr 1fr;gap:2px}.cal-note{font-size:.78rem;color:#4A4A4A}.calendar-2026 .cal-legend i{flex-shrink:0}
+.archive-content .calendar-feature{padding:10px}.archive-content .cal-grid{font-size:.84rem}.archive-content .cal-grid .weekday{font-size:.72rem}
+.archive-content .cal-kicker{display:none}
+@media(max-width:520px){#support .support-list{padding:4px 12px}.schedule-periods li{grid-template-columns:1fr;gap:6px}.archive-content .programs{grid-template-columns:1fr}.archive-content .stat strong{font-size:1.55rem}.archive-content .year-overview{gap:2px}.archive-content .calendar-cards{grid-template-columns:1fr}.archive-content .month-bar small{font-size:.58rem}}
+#annual-schedule,#activity-archive,.program-list details{scroll-margin-top:85px}
+</style><style id="simple-corporate-info">
+.plain-section{margin-top:38px}
+.plain-section>.section-title,#services.plain-section>.section-title{display:block;font-size:clamp(1.25rem,3.5vw,1.6rem);line-height:1.45;color:#1F2A30;margin:0 0 18px;padding:.2em .65em;border:0;border-left:5px solid #DFA16D;border-radius:0;background:transparent}
+#services.plain-section>.section-title:before{content:none;display:none}
+#services.plain-section{background:transparent;padding:0;border:0;border-radius:0;color:#4A4A4A}
+.profile-list{margin:0;background:#FFFCF3;border-top:1px solid #E4DCC4}
+.profile-list>div{display:grid;grid-template-columns:minmax(5.4em,24%) minmax(0,1fr);gap:14px;align-items:start;border-bottom:1px solid #E4DCC4;padding:12px 2px}
+.profile-list dt{font-weight:700;color:#1F2A30}
+.profile-list dd{margin:0;overflow-wrap:anywhere;line-height:1.65}
+#mission{margin:22px 0 0;padding:16px 18px;background:#FFF7DB;border-radius:10px}
+#mission h3{font-size:1.05rem;margin:0 0 8px;color:#1F2A30}
+#mission p{margin:0;line-height:1.85}
+.service-list,.document-list{list-style:none;margin:0;padding:0}
+.service-list{border-top:1px solid #E4DCC4}
+.service-list>li{border-bottom:1px solid #E4DCC4;padding:16px 2px}
+.service-list h3{font-size:1.06rem;margin:0 0 6px;color:#1F2A30}
+.service-list p{margin:0;line-height:1.75}
+.service-list .service-example{margin-top:6px;font-size:.92rem;color:#4A4A4A;padding-left:12px;border-left:3px solid #F5E8A0}
+.document-list{border-top:1px solid #E4DCC4}
+.document-list li{border-bottom:1px solid #E4DCC4}
+.document-list a{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:15px 2px;color:#1F2A30;text-decoration:none;font-weight:700;min-height:24px}
+.document-list a:hover{text-decoration:underline}
+.document-list a span{font-size:1.45rem;line-height:1;color:#9D592B}
+@media(max-width:420px){.profile-list>div{grid-template-columns:5.2em minmax(0,1fr);gap:9px;font-size:.95rem}#mission{padding:14px}.service-list>li{padding:14px 2px}}
+</style><style id="simple-activity-grid">
+.kuraku-brand{display:flex;gap:18px;align-items:center;justify-content:center}
+.kuraku-brand img{width:90px;height:auto;border-radius:10px;flex-shrink:0}
+.kuraku-brand h1{text-align:left}
+#programs>h3{margin:0 0 14px;font-size:1.2rem;color:#1F2A30}
+#programs .activity-grid{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:#E4DCC4;border:1px solid #E4DCC4;border-radius:12px;overflow:hidden;margin:0;padding:0}
+#programs .activity-grid>li{padding:clamp(12px,2.5vw,22px);background:#FFFCF3;min-width:0;overflow-wrap:anywhere;scroll-margin-top:85px}
+#programs .activity-grid>li:last-child:nth-child(odd){grid-column:1/-1}
+#programs .activity-grid h4{margin:0 0 9px;color:#1F2A30;font-size:1.02rem;line-height:1.5}
+#programs .activity-grid p{margin:0;font-size:1rem;line-height:1.75;color:#4A4A4A}
+#programs .activity-grid p+p{margin:10px 0 0}
+#programs .activity-grid a{display:inline-flex;align-items:center;min-height:44px;padding:8px 0;line-height:1.45;text-decoration:underline;font-weight:700}
+#programs .activity-grid>li:target{outline:3px solid #DFA16D;outline-offset:-5px}
+@media(max-width:600px){#programs .activity-grid>li{padding:12px 10px}.kuraku-brand{gap:12px}.kuraku-brand img{width:72px}}
+@media(max-width:359px){#programs .activity-grid{grid-template-columns:1fr}.kuraku-brand{flex-direction:column}.kuraku-brand h1{text-align:center}}
+</style><link rel="icon" type="image/webp" href="./kuraku-logo.webp"><style id="logo-transparent">img[src="./kuraku-logo.webp"]{filter:url(#kuraku-logo-white-transparent);background:transparent!important;border-radius:0!important}</style><style id="service-blocks">
+#services .service-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;border:0;margin:0}
+#services .service-list>li{position:relative;min-width:0;box-sizing:border-box;background:#FFFCF3;border:1px solid #E4DCC4;border-top:4px solid #F5E8A0;border-radius:12px;padding:20px;overflow-wrap:anywhere}
+#services .service-list h3{font-size:1.1rem;line-height:1.55;margin:0 0 9px;color:#1F2A30}
+#services .service-list p{font-size:1rem;line-height:1.75}
+#services .service-list .service-example{font-size:.92rem;margin-top:12px;padding:9px 10px;border:0;border-radius:6px;background:#FFF7DB;color:#4A4A4A}
+@media(max-width:520px){#services .service-list{grid-template-columns:1fr;gap:10px}#services .service-list>li{padding:16px}}
+</style><style id="mission-highlight">.highlight{background:linear-gradient(transparent 60%,#F5E8A0 60%);color:#1F2A30;font-weight:800;padding:0 2px;box-decoration-break:clone;-webkit-box-decoration-break:clone}</style><style id="luana-gallery-style">#services .luana-gallery,#services .service-seminar{margin:18px 0 0}#services .luana-photos{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}#services .luana-photos img{display:block;width:calc((100% - 12px)/3);height:auto;aspect-ratio:1;object-fit:cover;border-radius:6px;background:#FFFBEA}#services .service-seminar img{display:block;width:100%;max-width:192px;height:auto;margin:0 auto;border-radius:6px}#services .luana-gallery figcaption,#services .service-seminar figcaption{margin:10px 0 0;font-size:.9rem;color:#4A4A4A;line-height:1.6;text-align:center}@media(max-width:520px){#services .luana-photos img{width:calc((100% - 6px)/2)}}</style><style id="participation-navigation">#support .participation-instruction{margin:0 0 12px;line-height:1.65;color:#4A4A4A}#support .support-list.is-interactive{padding:0;background:none;display:grid;gap:8px}#support .support-list.is-interactive li{padding:0;border:0}#support .support-list.is-interactive li:before{content:none}#support .support-choice{appearance:none;display:flex;align-items:flex-start;gap:12px;width:100%;text-align:left;min-height:56px;padding:14px 16px;border:1px solid #D9D0B9;border-radius:10px;background:#FFFCF3;color:#1F2A30;cursor:pointer;font-family:inherit;font-size:1rem;line-height:1.5;box-sizing:border-box}#support .support-choice[aria-pressed="true"]{background:#F5E8A0;border:2px solid #9D592B;padding:13px 15px}#support .support-choice:focus-visible,#support #participation-reset:focus-visible,#support .proposal-consult summary:focus-visible{outline:3px solid #9D592B;outline-offset:3px}#support .support-choice-mark{box-sizing:border-box;display:grid;place-items:center;flex:0 0 23px;width:23px;height:23px;border:2px solid #927E63;border-radius:50%;font-size:16px;font-weight:bold;color:#1F2A30;margin-top:1px}#support .support-choice[aria-pressed="true"] .support-choice-mark{border-color:#9D592B;background:#FFFCF3}#support .support-choice-copy{min-width:0}#support .support-choice-title{display:block;font-weight:800;font-size:1.02rem}#support .support-choice-description{display:block;margin-top:5px;font-size:.95rem;color:#4A4A4A;line-height:1.65}#support .participation-flow{color:#9D592B;text-align:center;font-size:1.7rem;line-height:1;margin:12px 0}#support .participation-result-heading{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:12px}#support .participation-result-heading h3{margin:0}#support #participation-reset{min-height:44px;padding:8px 12px;background:#FFF7DB;border:1px solid #D9D0B9;border-radius:8px;color:#1F2A30;font:inherit;font-size:.95rem;font-weight:700;cursor:pointer}#support #participation-reset:disabled{color:#4A4A4A;background:#FFFCF3;cursor:default}#support .participation-result{margin:0 0 12px;line-height:1.65;color:#4A4A4A}#programs .activity-grid>li[hidden],#support [hidden]{display:none!important}#programs .activity-grid.is-filtered>li{grid-column:auto}#support .participation-proposal{margin-top:24px;padding:20px;border:1px solid #E4DCC4;border-radius:12px;background:#FFF7DB;color:#4A4A4A}#support .participation-proposal h3{margin:0 0 10px;color:#1F2A30;font-size:1.15rem;line-height:1.5}#support .participation-proposal p{line-height:1.75;margin:0 0 10px}#support .participation-proposal ul{padding-left:1.5em;line-height:1.8;margin:12px 0 16px}#support .proposal-consult{background:#FFFCF3;border:1px solid #E4DCC4;border-radius:9px;overflow:hidden}#support .proposal-consult summary{padding:13px 16px;min-height:48px;box-sizing:border-box;cursor:pointer;background:#F5E8A0;color:#1F2A30;font-weight:800;display:flex;justify-content:space-between;align-items:center;gap:12px;list-style:none}#support .proposal-consult summary::-webkit-details-marker{display:none}#support .proposal-consult summary:after{content:"＋";color:#9D592B;font-size:1.2rem}#support .proposal-consult[open] summary:after{content:"−"}#support .proposal-consult>div{padding:14px 16px}#support .proposal-consult>div p:last-child{margin-bottom:0}@media(max-width:520px){#support .support-choice{padding:12px}#support .support-choice[aria-pressed="true"]{padding:11px}#support .participation-proposal{padding:16px}#support .participation-result-heading{align-items:flex-start}#support .participation-result-heading h3{padding-top:6px}}</style><style>.statute-chapters details{border-bottom:1px solid #dedbd2;background:#fff}.statute-chapters summary{cursor:pointer;padding:16px;min-height:44px;font-weight:600;color:#1f2a30}.statute-content{padding:0 16px 20px;line-height:1.85;overflow-wrap:anywhere}.statute-content .article{margin:12px 0}.statute-content .article-title{display:block;font-weight:700}.statute-content .clause{padding-left:1em}</style><style id="hig-layout">:root{--primary-color:#f5e8a0;--accent-color:#dfa16d}html{scroll-padding-top:24px}body{font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue","Hiragino Sans",sans-serif!important;background:#f5f5f7!important;color:#1d1d1f!important;line-height:1.75;padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right);padding-bottom:env(safe-area-inset-bottom)}header{background:#fff!important;color:#1d1d1f!important;padding:clamp(28px,7vw,80px) 16px!important;box-shadow:none!important}header h1{font-size:clamp(1.65rem,5vw,3rem)!important;letter-spacing:-.035em;line-height:1.25}.container{max-width:960px!important;padding:clamp(16px,4vw,40px)!important}main>section{margin:0 0 48px!important;padding:clamp(16px,4vw,32px)!important;background:#fff!important;border:0!important;border-radius:24px!important;box-shadow:none!important}.section-title{font-size:clamp(1.35rem,3.5vw,2rem)!important;color:#1d1d1f!important;background:transparent!important;border:0!important;letter-spacing:-.025em;line-height:1.35!important}.card,.support-list>li,.activity-grid>li{box-shadow:none!important;border:1px solid #e5e5e7!important;border-radius:16px!important;background:#fff!important;color:#1d1d1f!important}.support-list>li:has(input:checked){background:#fff7cf!important;border-color:#8c7828!important}a,button,summary{touch-action:manipulation}button,summary{min-height:44px}a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #005fcc;outline-offset:3px}img{max-width:100%;height:auto}p,li,td{overflow-wrap:anywhere}.hig-switch{display:block;text-align:center;padding:12px;color:#0056a8!important;min-height:44px}.site-footer{background:#fff!important;color:#1d1d1f!important}@media(max-width:600px){.support-list,.activity-grid{grid-template-columns:minmax(0,1fr)!important}main>section{border-radius:18px!important;margin-bottom:24px!important}.container{padding:12px!important}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}</style></head>
+
+<body>
+<svg aria-hidden="true" focusable="false" width="0" height="0" style="position:absolute;width:0;height:0;pointer-events:none" xmlns="http://www.w3.org/2000/svg"><defs><filter id="kuraku-logo-white-transparent" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  -1 -1 -1 0 3" result="keyed"/><feComposite in="keyed" in2="SourceGraphic" operator="in"/></filter></defs></svg>
+    <div class="lang-switch">
+        <a href="./easy.html">🌸 やさしい日本語 は こちら</a>
+    </div>
+
+    <header>
+        <div class="kuraku-brand"><img src="./kuraku-logo.webp" alt="" width="271" height="239"><h1>一般社団法人<br>くらくサポート</h1></div>
+    </header>
+
+    <a class="hig-switch" href="./index.html">通常版に戻る</a><main class="container">
+        <!-- 私たちの目的 -->
+        
+
+        <!-- 法人名の由来 -->
+        <section id="origin">
+            <h2 class="section-title"><span class="icon">🌱</span> 名前の由来</h2>
+            <div class="card" style="text-align: left; padding: 25px; border-left: 5px solid var(--primary-color);">
+                <p style="font-size: 1.05rem; line-height: 1.8; margin-bottom: 15px;">
+                    くらくサポートの名前の由来は、
+                </p>
+                <p style="font-size: 1.05rem; line-height: 1.8; margin-bottom: 15px;">
+                    社会的障壁等で現在「苦労」されている方のサポートはもちろん、現在「楽」な状況にある方も、次のステップへ進み、さらに豊かな人生を送るための「楽」をサポートする。
+                </p>
+                <p style="font-size: 1.05rem; line-height: 1.8;">
+                    障害の有無に関係なく、当法人に関わる方々の「苦労」も「楽」もサポートしたいなーという意味をこめて考えられました。<br><br><span
+                        class="highlight">苦労の「く」</span>と<span class="highlight">楽しい（楽）の「らく」</span>から
+                </p>
+            </div>
+        </section>
+
+        <!-- こんな人たちを応援します -->
+        <section id="support">
+<h2 class="section-title"><span class="icon">🤝</span> こんな人たちを応援します！</h2>
+<p class="participation-instruction" id="participation-instruction" hidden>当てはまるものを選ぶと、下の「具体的な活動」が絞り込まれます。</p><ul class="support-list" id="support-choices"><li data-activities="2 5 6"><h3>サポートを必要としている人</h3><p>生活の中で困りごとを抱えていたり、新しい一歩を踏み出したいけれど、どうしたらいいか分からないと感じている方。</p></li>
+<li data-activities="1 3 4 9"><h3>知識や経験を増やしたい人</h3><p>新しいことを学びたい、スキルアップしたい、自分の可能性を広げたいと意欲を持っている方。</p></li>
+<li data-activities="0 1 2" data-proposal="true"><h3>知識や経験を提供したい人</h3><p>これまでの経験や持っているスキルを活かして、誰かの役に立ちたい、社会に貢献したいと考えている方。</p></li>
+<li data-activities="7 8" data-proposal="true"><h3>活躍の場を探している人</h3><p>自分の力を試したい、新しい場所でチャレンジしたい、社会とのつながりを持ちたいと願っている方。</p></li>
+<li data-activities="7 8" data-proposal="true"><h3>活躍したいと思っている人</h3><p>自分の能力を最大限に発揮し、目標を達成したいと強く願っている方。</p></li></ul>
+<p class="support-bridge">そんな皆さんのために、さまざまな活動の場を用意しています。</p><div class="participation-flow" aria-hidden="true" hidden>↓</div>
+<div class="program-list" id="programs"><div class="participation-result-heading"><h3>具体的な活動</h3><button type="button" id="participation-reset" hidden>すべての活動を表示</button></div><p class="participation-result" id="participation-result" role="status" aria-live="polite" aria-atomic="true" hidden></p><ul class="activity-grid" id="participation-activities"><li id="program-0"><h4>くらくサロン</h4><p>学校内の専門職の連携、就学支援、若者の自立支援、地域連携について意見を交わす場。</p></li>
+<li id="program-1"><h4>子育てセミナー</h4><p>保護者の皆さんなどが学べる場。</p></li>
+<li id="program-2"><h4>ゆんたくWaiWai</h4><p>地域の方や教育・福祉に関わる方が集まり、交流と情報交換をする場です。</p></li>
+<li id="program-3"><h4>スタディカフェ</h4><p>資格の勉強や事務作業をしながら交流できる場です。</p></li>
+<li id="program-4"><h4>サンレレ教室</h4><p>音楽を通じて交流する教室です。</p></li>
+<li id="program-5"><h4>健康麻雀カフェ</h4><p>麻雀を楽しみながら交流する場です。</p></li>
+<li id="program-6"><h4>こころのKinjo from Cafe LUANA</h4><p>心理や不登校などについての情報を配信しています。</p></li>
+<li id="program-7"><h4>文芸フリマ</h4><p>創作活動や作品の展示・販売、イベント運営への参加を通じて、社会参加と活躍の機会を広げる取り組みです。2025年9月20日にCafe LUANAで開催された第1回沖縄文芸フリマを原点の一つとして、今後、社会参加の機会創出事業として取り組んでいきます。</p><p><a href="https://furima.ryukyu-tane.com/">沖縄文芸フリマ公式サイト</a></p></li>
+<li id="program-8"><h4>Cafe LUANAでの雑貨販売</h4><p>Cafe LUANAの場を活用して雑貨販売などを行っています。販売活動を通じて仕事を経験し、社会とのつながりや活躍の機会を広げる職業訓練・社会参加の取り組みです。</p></li><li id="program-9"><h4>ワンコインAI勉強会</h4><p>AIの活用を学び、仕事や日々の活動に活かすための勉強会です。</p></li></ul></div><aside class="participation-proposal" id="bring-your-idea" aria-labelledby="proposal-title"><h3 id="proposal-title">持ち込み企画をお待ちしています！</h3><p>やってみたいこと、誰かに伝えたいこと、自分の経験を活かしたいことはありませんか？ 皆さんの知識や経験、アイデアを活かした新しい活動を応援します。</p><ul><li>自分の得意なことを教えたい</li><li>ワークショップを開催したい</li><li>作品を展示・販売したい</li><li>新しい交流の場をつくりたい</li></ul><details class="proposal-consult"><summary>企画について相談する</summary><div><p>活動に参加した際に、やってみたいことをお聞かせください。</p><p>企画の内容や、必要なサポートについて一緒に考えていきましょう。</p></div></details></aside></section>
+
+        <!-- 私たちの事業内容 -->
+        
+
+        <section id="upcoming"><h2 class="section-title">今後の活動予定</h2><details class="inline-fold" id="annual-schedule" data-source="schedule.html"><summary>年間運営スケジュール</summary><div class="fold-content" data-content><p class="schedule-year">事業年度：7月1日 〜 翌年6月30日</p><ul class="schedule-periods"><li><div class="schedule-month">7月 〜 8月</div><dl><dt>運営活動</dt><dd>新年度開始、前年度決算作業</dd><dt>ガバナンス</dt><dd><span class="tag tag-gov">理事会</span> 第1回理事会（決算承認）</dd></dl></li><li><div class="schedule-month">9月</div><dl><dt>運営活動</dt><dd>事業報告書の作成</dd><dt>ガバナンス</dt><dd>
+                        <span class="tag tag-gov">社員総会</span> 定時社員総会<br>
+                        <span class="tag tag-biennial">2年に1回</span> 役員改選・登記
+                    </dd></dl></li><li><div class="schedule-month">10月 〜 1月</div><dl><dt>運営活動</dt><dd>地域連携プロジェクト推進</dd><dt>ガバナンス</dt><dd><span class="tag tag-gov">理事会</span> 第2・3回理事会</dd></dl></li><li><div class="schedule-month">2月 〜 5月</div><dl><dt>運営活動</dt><dd>次年度予算・計画策定</dd><dt>ガバナンス</dt><dd><span class="tag tag-gov">理事会</span> 第4回理事会（予算審議）</dd></dl></li><li><div class="schedule-month">6月</div><dl><dt>運営活動</dt><dd>事業年度末 棚卸・決算準備</dd><dt>ガバナンス</dt><dd><span class="tag tag-gov">決議</span> 次年度予算の確定</dd></dl></li></ul></div></details></section><section id="activities">
+            <h2 class="section-title">これまでの活動</h2>
+            
+            <p style="font-size: 1.05rem; line-height: 1.8;">くらくサポートは2025年10月23日に設立しました。豊見城市のCafe LUANAを拠点に、学びと交流の場づくりに取り組んでいます。</p>
+
+            <details class="history-fold"><summary>活動記録を読む</summary><h3 class="gov-category">【くらくサロン・子育てセミナー】</h3>
+            <ul>
+                <li>・2026年1月31日　第2回くらくサロン：学校内の専門職の連携、就学支援、若者の自立支援、地域連携について意見を交わしました。参加者8名。共催は紋クリエイティブスタジオ、子どものMIKATA研究会。</li>
+                <li>・2026年3月7日　子育てミニセミナーDay：保護者の皆さんなどが学べる場を開きました。</li>
+                <li>・2026年11月8日　子育て応援ミニセミナーDay：子どもの発達と体の感覚、ペップトーク（前向きな声かけ）、子どもの元気の残り具合と環境づくりを学び合いました。</li>
+            </ul>
+            <h3 class="gov-category">【Cafe LUANAでの交流と学びの場】</h3>
+            <ul>
+                <li>・ゆんたくWaiWai：地域の方や教育・福祉に関わる方が集まり、交流と情報交換をする場です。2026年5月から火曜日を中心に開いています。</li>
+                <li>・スタディカフェ：資格の勉強や事務作業をしながら交流できる場です。</li>
+                <li>・サンレレ教室：音楽を通じて交流する教室です。</li>
+                <li>・健康麻雀カフェ：麻雀を楽しみながら交流する場です。</li>
+                <li>・こころのKinjo from Cafe LUANA：心理や不登校などについての情報を配信しています。</li>
+            </ul>
+            <h3 class="gov-category">【社会参加の機会づくり（法人設立前の関連活動）】</h3>
+            <ul><li>・2025年9月20日　第1回沖縄文芸フリマ：Cafe LUANAで作品の展示・販売を通じた交流の機会が設けられました。</li></ul>
+            <h3 class="gov-category">【体験と実習】</h3>
+            <ul>
+                <li>・高校生や実習生を受け入れ、飲食の仕事体験や多職種の方との交流の機会をつくりました。</li><li>・Cafe LUANAの場を活用した雑貨販売などを行っています。</li>
+            </ul>
+        </details>
+<details class="inline-fold" id="activity-archive" data-source="activities.html"><summary>月別カレンダー・詳しい活動記録</summary><div class="fold-content archive-content" data-content><p class="note">法人設立前の関連活動、Cafe LUANAでの活動、法人設立後の活動を区別しています。開催案内は実施済みの回数を示すものではありません。日付別の活動記録は2026年12月1日までです。</p><section id="learning"><h2 data-num="01 / COMMUNITY">学びと交流の場</h2><p>豊見城市のCafe LUANAを拠点に、地域の方が交流し、それぞれの知識や経験を持ち寄る機会が重ねられてきました。</p><div class="programs"><article class="program"><h3>ゆんたくWaiWai</h3><p>地域の方や教育・福祉に関わる方が集まり、情報交換や意見交換を行う場です。</p></article><article class="program"><h3>スタディカフェ</h3><p>資格の勉強や事務作業をしながら交流できる場です。</p></article></div></section><section id="history"><h2 data-num="02 / ROOTS">法人設立前の歩み</h2><div class="timeline"><h3>2023年8月8日　ルアナwaiwai</h3><p>当時の記録に「ルアナwaiwai」の名称が残っています。地域での暮らしや支援についての話題が記録されています。</p><h3>2024年5月〜2025年10月　ワンコイン勉強会</h3><p>Cafe LUANAでの学習・交流の関連活動として、開催予定が継続して記録されています。2024年8月27日の告知には、保護者との相談やミニ勉強会も実施していた旨が記されています。</p><p>ワンコイン勉強会は、スタディカフェと同一の活動であることは確認できていないため、設立前の関連活動として独立して掲載しています。</p><div class="calendar-feature"><div class="cal-intro"><div><span class="cal-kicker">CALENDAR ARCHIVE</span><h4>学びの場を重ねた日々</h4><p>2024年5月 — 2025年10月</p></div><div class="cal-total"><strong>74</strong><span>日分の開催予定</span></div></div><div class="cal-legend"><i></i> 開催予定の記録あり（実施未確認）</div><div class="year-overview"><div class="month-bar"><span class="bar-track"><i style="height:60%"></i></span><small>5</small></div><div class="month-bar"><span class="bar-track"><i style="height:60%"></i></span><small>6</small></div><div class="month-bar"><span class="bar-track"><i style="height:80%"></i></span><small>7</small></div><div class="month-bar"><span class="bar-track"><i style="height:80%"></i></span><small>8</small></div><div class="month-bar"><span class="bar-track"><i style="height:80%"></i></span><small>9</small></div><div class="month-bar"><span class="bar-track"><i style="height:100%"></i></span><small>10</small></div><div class="month-bar"><span class="bar-track"><i style="height:80%"></i></span><small>11</small></div><div class="month-bar"><span class="bar-track"><i style="height:80%"></i></span><small>12</small></div><div class="month-bar"><span class="bar-track"><i style="height:100%"></i></span><small>1</small></div><div class="month-bar"><span class="bar-track"><i style="height:80%"></i></span><small>2</small></div><div class="month-bar"><span class="bar-track"><i style="height:80%"></i></span><small>3</small></div><div class="month-bar"><span class="bar-track"><i style="height:100%"></i></span><small>4</small></div><div class="month-bar"><span class="bar-track"><i style="height:80%"></i></span><small>5</small></div><div class="month-bar"><span class="bar-track"><i style="height:80%"></i></span><small>6</small></div><div class="month-bar"><span class="bar-track"><i style="height:100%"></i></span><small>7</small></div><div class="month-bar"><span class="bar-track"><i style="height:80%"></i></span><small>8</small></div><div class="month-bar"><span class="bar-track"><i style="height:80%"></i></span><small>9</small></div><div class="month-bar"><span class="bar-track"><i style="height:80%"></i></span><small>10</small></div></div><div class="year-labels"><span>2024年</span><span>2025年</span></div><details class="calendar-details"><summary>月別カレンダーを開く</summary><h4 class="calendar-year">2024年</h4><div class="calendar-cards"><article class="mini-cal"><h4>5<small>月</small><span>3日分</span></h4><div class="cal-grid"><span class="weekday">月</span><span class="weekday">火</span><span class="weekday">水</span><span class="weekday">木</span><span class="weekday">金</span><span class="weekday">土</span><span class="weekday">日</span><span aria-hidden="true"></span><span aria-hidden="true"></span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span class="marked" aria-label="8日 開催予定">8</span><span>9</span><span>10</span><span>11</span><span>12</span><span>13</span><span>14</span><span class="marked" aria-label="15日 開催予定">15</span><span>16</span><span>17</span><span>18</span><span>19</span><span>20</span><span>21</span><span>22</span><span>23</span><span>24</span><span>25</span><span>26</span><span>27</span><span>28</span><span class="marked" aria-label="29日 開催予定">29</span><span>30</span><span>31</span></div></article><article class="mini-cal"><h4>6<small>月</small><span>3日分</span></h4><div class="cal-grid"><span class="weekday">月</span><span class="weekday">火</span><span class="weekday">水</span><span class="weekday">木</span><span class="weekday">金</span><span class="weekday">土</span><span class="weekday">日</span><span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span><span>1</span><span>2</span><span>3</span><span>4</span><span class="marked" aria-label="5日 開催予定">5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span><span>13</span><span>14</span><span>15</span><span>16</span><span>17</span><span>18</span><span class="marked" aria-label="19日 開催予定">19</span><span>20</span><span>21</span><span>22</span><span>23</span><span>24</span><span>25</span><span class="marked" aria-label="26日 開催予定">26</span><span>27</span><span>28</span><span>29</span><span>30</span></div></article><article class="mini-cal"><h4>7<small>月</small><span>4日分</span></h4><div class="cal-grid"><span class="weekday">月</span><span class="weekday">火</span><span class="weekday">水</span><span class="weekday">木</span><span class="weekday">金</span><span class="weekday">土</span><span class="weekday">日</span><span>1</span><span>2</span><span class="marked" aria-label="3日 開催予定">3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span class="marked" aria-label="10日 開催予定">10</span><span>11</span><span>12</span><span>13</span><span>14</span><span>15</span><span>16</span><span>17</span><span>18</span><span>19</span><span>20</span><span>21</span><span>22</span><span>23</span><span class="marked" aria-label="24日 開催予定">24</span><span>25</span><span>26</span><span>27</span><span>28</span><span>29</span><span>30</span><span class="marked" aria-label="31日 開催予定">31</span></div></article><article class="mini-cal"><h4>8<small>月</small><span>4日分</span></h4><div class="cal-grid"><span class="weekday">月</span><span class="weekday">火</span><span class="weekday">水</span><span class="weekday">木</span><span class="weekday">金</span><span class="weekday">土</span><span class="weekday">日</span><span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span class="marked" aria-label="7日 開催予定">7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span><span>13</span><span class="marked" aria-label="14日 開催予定">14</span><span>15</span><span>16</span><span>17</span><span>18</span><span>19</span><span>20</span><span class="marked" aria-label="21日 開催予定">21</span><span>22</span><span>23</span><span>24</span><span>25</span><span>26</span><span>27</span><span class="marked" aria-label="28日 開催予定">28</span><span>29</span><span>30</span><span>31</span></div></article><article class="mini-cal"><h4>9<small>月</small><span>4日分</span></h4><div class="cal-grid"><span class="weekday">月</span><span class="weekday">火</span><span class="weekday">水</span><span class="weekday">木</span><span class="weekday">金</span><span class="weekday">土</span><span class="weekday">日</span><span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span><span>1</span><span>2</span><span>3</span><span class="marked" aria-label="4日 開催予定">4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><span class="marked" aria-label="11日 開催予定">11</span><span>12</span><span>13</span><span>14</span><span>15</span><span>16</span><span>17</span><span class="marked" aria-label="18日 開催予定">18</span><span>19</span><span>20</span><span>21</span><span>22</span><span>23</span><span>24</span><span class="marked" aria-label="25日 開催予定">25</span><span>26</span><span>27</span><span>28</span><span>29</span><span>30</span></div></article><article class="mini-cal"><h4>10<small>月</small><span>5日分</span></h4><div class="cal-grid"><span class="weekday">月</span><span class="weekday">火</span><span class="weekday">水</span><span class="weekday">木</span><span class="weekday">金</span><span class="weekday">土</span><span class="weekday">日</span><span aria-hidden="true"></span><span>1</span><span class="marked" aria-label="2日 開催予定">2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span class="marked" aria-label="9日 開催予定">9</span><span>10</span><span>11</span><span>12</span><span>13</span><span>14</span><span>15</span><span class="marked" aria-label="16日 開催予定">16</span><span>17</span><span>18</span><span>19</span><span>20</span><span>21</span><span>22</span><span class="marked" aria-label="23日 開催予定">23</span><span>24</span><span>25</span><span>26</span><span>27</span><span>28</span><span>29</span><span class="marked" aria-label="30日 開催予定">30</span><span>31</span></div></article><article class="mini-cal"><h4>11<small>月</small><span>4日分</span></h4><div class="cal-grid"><span class="weekday">月</span><span class="weekday">火</span><span class="weekday">水</span><span class="weekday">木</span><span class="weekday">金</span><span class="weekday">土</span><span class="weekday">日</span><span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span class="marked" aria-label="6日 開催予定">6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span><span class="marked" aria-label="13日 開催予定">13</span><span>14</span><span>15</span><span>16</span><span>17</span><span>18</span><span>19</span><span class="marked" aria-label="20日 開催予定">20</span><span>21</span><span>22</span><span>23</span><span>24</span><span>25</span><span>26</span><span class="marked" aria-label="27日 開催予定">27</span><span>28</span><span>29</span><span>30</span></div></article><article class="mini-cal"><h4>12<small>月</small><span>4日分</span></h4><div class="cal-grid"><span class="weekday">月</span><span class="weekday">火</span><span class="weekday">水</span><span class="weekday">木</span><span class="weekday">金</span><span class="weekday">土</span><span class="weekday">日</span><span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span><span>1</span><span>2</span><span>3</span><span class="marked" aria-label="4日 開催予定">4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><span class="marked" aria-label="11日 開催予定">11</span><span>12</span><span>13</span><span>14</span><span>15</span><span>16</span><span>17</span><span class="marked" aria-label="18日 開催予定">18</span><span>19</span><span>20</span><span>21</span><span>22</span><span>23</span><span>24</span><span class="marked" aria-label="25日 開催予定">25</span><span>26</span><span>27</span><span>28</span><span>29</span><span>30</span><span>31</span></div></article></div><h4 class="calendar-year">2025年</h4><div class="calendar-cards"><article class="mini-cal"><h4>1<small>月</small><span>5日分</span></h4><div class="cal-grid"><span class="weekday">月</span><span class="weekday">火</span><span class="weekday">水</span><span class="weekday">木</span><span class="weekday">金</span><span class="weekday">土</span><span class="weekday">日</span><span aria-hidden="true"></span><span aria-hidden="true"></span><span class="marked" aria-label="1日 開催予定">1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span class="marked" aria-label="8日 開催予定">8</span><span>9</span><span>10</span><span>11</span><span>12</span><span>13</span><span>14</span><span class="marked" aria-label="15日 開催予定">15</span><span>16</span><span>17</span><span>18</span><span>19</span><span>20</span><span>21</span><span class="marked" aria-label="22日 開催予定">22</span><span>23</span><span>24</span><span>25</span><span>26</span><span>27</span><span>28</span><span class="marked" aria-label="29日 開催予定">29</span><span>30</span><span>31</span></div></article><article class="mini-cal"><h4>2<small>月</small><span>4日分</span></h4><div class="cal-grid"><span class="weekday">月</span><span class="weekday">火</span><span class="weekday">水</span><span class="weekday">木</span><span class="weekday">金</span><span class="weekday">土</span><span class="weekday">日</span><span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span><span>1</span><span>2</span><span>3</span><span>4</span><span class="marked" aria-label="5日 開催予定">5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span class="marked" aria-label="12日 開催予定">12</span><span>13</span><span>14</span><span>15</span><span>16</span><span>17</span><span>18</span><span class="marked" aria-label="19日 開催予定">19</span><span>20</span><span>21</span><span>22</span><span>23</span><span>24</span><span>25</span><span class="marked" aria-label="26日 開催予定">26</span><span>27</span><span>28</span></div></article><article class="mini-cal"><h4>3<small>月</small><span>4日分</span></h4><div class="cal-grid"><span class="weekday">月</span><span class="weekday">火</span><span class="weekday">水</span><span class="weekday">木</span><span class="weekday">金</span><span class="weekday">土</span><span class="weekday">日</span><span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span><span>1</span><span>2</span><span>3</span><span>4</span><span class="marked" aria-label="5日 開催予定">5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span class="marked" aria-label="12日 開催予定">12</span><span>13</span><span>14</span><span>15</span><span>16</span><span>17</span><span>18</span><span class="marked" aria-label="19日 開催予定">19</span><span>20</span><span>21</span><span>22</span><span>23</span><span>24</span><span>25</span><span class="marked" aria-label="26日 開催予定">26</span><span>27</span><span>28</span><span>29</span><span>30</span><span>31</span></div></article><article class="mini-cal"><h4>4<small>月</small><span>5日分</span></h4><div class="cal-grid"><span class="weekday">月</span><span class="weekday">火</span><span class="weekday">水</span><span class="weekday">木</span><span class="weekday">金</span><span class="weekday">土</span><span class="weekday">日</span><span aria-hidden="true"></span><span>1</span><span class="marked" aria-label="2日 開催予定">2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span class="marked" aria-label="9日 開催予定">9</span><span>10</span><span>11</span><span>12</span><span>13</span><span>14</span><span>15</span><span class="marked" aria-label="16日 開催予定">16</span><span>17</span><span>18</span><span>19</span><span>20</span><span>21</span><span>22</span><span class="marked" aria-label="23日 開催予定">23</span><span>24</span><span>25</span><span>26</span><span>27</span><span>28</span><span>29</span><span class="marked" aria-label="30日 開催予定">30</span></div></article><article class="mini-cal"><h4>5<small>月</small><span>4日分</span></h4><div class="cal-grid"><span class="weekday">月</span><span class="weekday">火</span><span class="weekday">水</span><span class="weekday">木</span><span class="weekday">金</span><span class="weekday">土</span><span class="weekday">日</span><span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span class="marked" aria-label="7日 開催予定">7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span><span>13</span><span class="marked" aria-label="14日 開催予定">14</span><span>15</span><span>16</span><span>17</span><span>18</span><span>19</span><span>20</span><span class="marked" aria-label="21日 開催予定">21</span><span>22</span><span>23</span><span>24</span><span>25</span><span>26</span><span>27</span><span class="marked" aria-label="28日 開催予定">28</span><span>29</span><span>30</span><span>31</span></div></article><article class="mini-cal"><h4>6<small>月</small><span>4日分</span></h4><div class="cal-grid"><span class="weekday">月</span><span class="weekday">火</span><span class="weekday">水</span><span class="weekday">木</span><span class="weekday">金</span><span class="weekday">土</span><span class="weekday">日</span><span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span><span>1</span><span>2</span><span>3</span><span class="marked" aria-label="4日 開催予定">4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><span class="marked" aria-label="11日 開催予定">11</span><span>12</span><span>13</span><span>14</span><span>15</span><span>16</span><span>17</span><span class="marked" aria-label="18日 開催予定">18</span><span>19</span><span>20</span><span>21</span><span>22</span><span>23</span><span>24</span><span class="marked" aria-label="25日 開催予定">25</span><span>26</span><span>27</span><span>28</span><span>29</span><span>30</span></div></article><article class="mini-cal"><h4>7<small>月</small><span>5日分</span></h4><div class="cal-grid"><span class="weekday">月</span><span class="weekday">火</span><span class="weekday">水</span><span class="weekday">木</span><span class="weekday">金</span><span class="weekday">土</span><span class="weekday">日</span><span aria-hidden="true"></span><span>1</span><span class="marked" aria-label="2日 開催予定">2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span class="marked" aria-label="9日 開催予定">9</span><span>10</span><span>11</span><span>12</span><span>13</span><span>14</span><span>15</span><span class="marked" aria-label="16日 開催予定">16</span><span>17</span><span>18</span><span>19</span><span>20</span><span>21</span><span>22</span><span class="marked" aria-label="23日 開催予定">23</span><span>24</span><span>25</span><span>26</span><span>27</span><span>28</span><span>29</span><span class="marked" aria-label="30日 開催予定">30</span><span>31</span></div></article><article class="mini-cal"><h4>8<small>月</small><span>4日分</span></h4><div class="cal-grid"><span class="weekday">月</span><span class="weekday">火</span><span class="weekday">水</span><span class="weekday">木</span><span class="weekday">金</span><span class="weekday">土</span><span class="weekday">日</span><span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span class="marked" aria-label="6日 開催予定">6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span><span class="marked" aria-label="13日 開催予定">13</span><span>14</span><span>15</span><span>16</span><span>17</span><span>18</span><span>19</span><span class="marked" aria-label="20日 開催予定">20</span><span>21</span><span>22</span><span>23</span><span>24</span><span>25</span><span>26</span><span class="marked" aria-label="27日 開催予定">27</span><span>28</span><span>29</span><span>30</span><span>31</span></div></article><article class="mini-cal"><h4>9<small>月</small><span>4日分</span></h4><div class="cal-grid"><span class="weekday">月</span><span class="weekday">火</span><span class="weekday">水</span><span class="weekday">木</span><span class="weekday">金</span><span class="weekday">土</span><span class="weekday">日</span><span>1</span><span>2</span><span class="marked" aria-label="3日 開催予定">3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span class="marked" aria-label="10日 開催予定">10</span><span>11</span><span>12</span><span>13</span><span>14</span><span>15</span><span>16</span><span class="marked" aria-label="17日 開催予定">17</span><span>18</span><span>19</span><span>20</span><span>21</span><span>22</span><span>23</span><span class="marked" aria-label="24日 開催予定">24</span><span>25</span><span>26</span><span>27</span><span>28</span><span>29</span><span>30</span></div></article><article class="mini-cal"><h4>10<small>月</small><span>4日分</span></h4><div class="cal-grid"><span class="weekday">月</span><span class="weekday">火</span><span class="weekday">水</span><span class="weekday">木</span><span class="weekday">金</span><span class="weekday">土</span><span class="weekday">日</span><span aria-hidden="true"></span><span aria-hidden="true"></span><span class="marked" aria-label="1日 開催予定">1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span class="marked" aria-label="8日 開催予定">8</span><span>9</span><span>10</span><span>11</span><span>12</span><span>13</span><span>14</span><span class="marked" aria-label="15日 開催予定">15</span><span>16</span><span>17</span><span>18</span><span>19</span><span>20</span><span>21</span><span class="marked" aria-label="22日 開催予定">22</span><span>23</span><span>24</span><span>25</span><span>26</span><span>27</span><span>28</span><span>29</span><span>30</span><span>31</span></div></article></div></details></div><h3>2025年9月20日　第1回沖縄文芸フリマ</h3><p>Cafe LUANAで第1回沖縄文芸フリマが開催されました。作品の展示・販売を通じ、人との交流や社会参加の機会が生まれました。法人設立前の関連活動として掲載します。</p><p><a href="https://furima.ryukyu-tane.com/" style="color:var(--ink);text-decoration:underline;">沖縄文芸フリマ公式サイト</a></p><h3>2025年10月23日　法人設立</h3><p>一般社団法人くらくサポートが設立されました。設立前の活動は法人の直接実績には含めず、地域の学びと交流の背景として記録します。</p></div></section><section id="records"><h2 data-num="03 / ACTIVITY LOG">2026年の活動記録</h2><div class="stats"><div class="stat"><span>ゆんたくWaiWai・開催案内</span><strong>30<small> 日分</small></strong><span>5月12日〜12月1日</span></div><div class="stat"><span>スタディカフェ・開催案内</span><strong>23<small> 日分</small></strong><span>4月30日〜11月26日</span></div></div><div class="calendar-feature calendar-2026"><div class="cal-intro"><div><span class="cal-kicker">CALENDAR ARCHIVE / 2026</span><h4>交流と学びのカレンダー</h4><p>2026年4月 — 12月1日</p></div><div class="cal-total"><strong>53</strong><span>件の開催案内（2活動合計）</span></div></div><div class="cal-legend"><i></i> ゆんたくWaiWai <i class="study-key"></i> スタディカフェ</div><p class="cal-note">色付きの日は開催案内の記録です。実施済みを示すものではありません。</p><div class="overview-2026"><div class="month-bar"><span class="bar-pair"><span class="bar-track"><i style="height:0%"></i></span><span class="bar-track"><i class="study-bar" style="height:20%"></i></span></span><small>4月</small></div><div class="month-bar"><span class="bar-pair"><span class="bar-track"><i style="height:60%"></i></span><span class="bar-track"><i class="study-bar" style="height:80%"></i></span></span><small>5月</small></div><div class="month-bar"><span class="bar-pair"><span class="bar-track"><i style="height:100%"></i></span><span class="bar-track"><i class="study-bar" style="height:80%"></i></span></span><small>6月</small></div><div class="month-bar"><span class="bar-pair"><span class="bar-track"><i style="height:80%"></i></span><span class="bar-track"><i class="study-bar" style="height:60%"></i></span></span><small>7月</small></div><div class="month-bar"><span class="bar-pair"><span class="bar-track"><i style="height:60%"></i></span><span class="bar-track"><i class="study-bar" style="height:40%"></i></span></span><small>8月</small></div><div class="month-bar"><span class="bar-pair"><span class="bar-track"><i style="height:100%"></i></span><span class="bar-track"><i class="study-bar" style="height:80%"></i></span></span><small>9月</small></div><div class="month-bar"><span class="bar-pair"><span class="bar-track"><i style="height:80%"></i></span><span class="bar-track"><i class="study-bar" style="height:80%"></i></span></span><small>10月</small></div><div class="month-bar"><span class="bar-pair"><span class="bar-track"><i style="height:100%"></i></span><span class="bar-track"><i class="study-bar" style="height:20%"></i></span></span><small>11月</small></div><div class="month-bar"><span class="bar-pair"><span class="bar-track"><i style="height:20%"></i></span><span class="bar-track"><i class="study-bar" style="height:0%"></i></span></span><small>12月</small></div></div><details class="calendar-details"><summary>2026年の月別カレンダーを開く</summary><div class="calendar-cards"><article class="mini-cal"><h4>4<small>月</small><span>1件</span></h4><div class="cal-grid"><span class="weekday">月</span><span class="weekday">火</span><span class="weekday">水</span><span class="weekday">木</span><span class="weekday">金</span><span class="weekday">土</span><span class="weekday">日</span><span aria-hidden="true"></span><span aria-hidden="true"></span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span><span>13</span><span>14</span><span>15</span><span>16</span><span>17</span><span>18</span><span>19</span><span>20</span><span>21</span><span>22</span><span>23</span><span>24</span><span>25</span><span>26</span><span>27</span><span>28</span><span>29</span><span class="study-mark" aria-label="30日 スタディカフェ 開催案内">30</span></div></article><article class="mini-cal"><h4>5<small>月</small><span>7件</span></h4><div class="cal-grid"><span class="weekday">月</span><span class="weekday">火</span><span class="weekday">水</span><span class="weekday">木</span><span class="weekday">金</span><span class="weekday">土</span><span class="weekday">日</span><span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span class="study-mark" aria-label="7日 スタディカフェ 開催案内">7</span><span>8</span><span>9</span><span>10</span><span>11</span><span class="marked" aria-label="12日 ゆんたくWaiWai 開催案内">12</span><span>13</span><span class="study-mark" aria-label="14日 スタディカフェ 開催案内">14</span><span>15</span><span>16</span><span>17</span><span>18</span><span class="marked" aria-label="19日 ゆんたくWaiWai 開催案内">19</span><span>20</span><span class="study-mark" aria-label="21日 スタディカフェ 開催案内">21</span><span>22</span><span>23</span><span>24</span><span>25</span><span class="marked" aria-label="26日 ゆんたくWaiWai 開催案内">26</span><span>27</span><span class="study-mark" aria-label="28日 スタディカフェ 開催案内">28</span><span>29</span><span>30</span><span>31</span></div></article><article class="mini-cal"><h4>6<small>月</small><span>9件</span></h4><div class="cal-grid"><span class="weekday">月</span><span class="weekday">火</span><span class="weekday">水</span><span class="weekday">木</span><span class="weekday">金</span><span class="weekday">土</span><span class="weekday">日</span><span>1</span><span class="marked" aria-label="2日 ゆんたくWaiWai 開催案内">2</span><span>3</span><span class="study-mark" aria-label="4日 スタディカフェ 開催案内">4</span><span>5</span><span>6</span><span>7</span><span>8</span><span class="marked" aria-label="9日 ゆんたくWaiWai 開催案内">9</span><span>10</span><span class="study-mark" aria-label="11日 スタディカフェ 開催案内">11</span><span>12</span><span>13</span><span>14</span><span>15</span><span class="marked" aria-label="16日 ゆんたくWaiWai 開催案内">16</span><span>17</span><span class="study-mark" aria-label="18日 スタディカフェ 開催案内">18</span><span>19</span><span>20</span><span>21</span><span>22</span><span class="marked" aria-label="23日 ゆんたくWaiWai 開催案内">23</span><span>24</span><span class="study-mark" aria-label="25日 スタディカフェ 開催案内">25</span><span>26</span><span>27</span><span>28</span><span>29</span><span class="marked" aria-label="30日 ゆんたくWaiWai 開催案内">30</span></div></article><article class="mini-cal"><h4>7<small>月</small><span>7件</span></h4><div class="cal-grid"><span class="weekday">月</span><span class="weekday">火</span><span class="weekday">水</span><span class="weekday">木</span><span class="weekday">金</span><span class="weekday">土</span><span class="weekday">日</span><span aria-hidden="true"></span><span aria-hidden="true"></span><span>1</span><span class="study-mark" aria-label="2日 スタディカフェ 開催案内">2</span><span>3</span><span>4</span><span>5</span><span>6</span><span class="marked" aria-label="7日 ゆんたくWaiWai 開催案内">7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span><span>13</span><span class="marked" aria-label="14日 ゆんたくWaiWai 開催案内">14</span><span>15</span><span class="study-mark" aria-label="16日 スタディカフェ 開催案内">16</span><span>17</span><span>18</span><span>19</span><span>20</span><span class="marked" aria-label="21日 ゆんたくWaiWai 開催案内">21</span><span>22</span><span>23</span><span>24</span><span>25</span><span>26</span><span>27</span><span class="marked" aria-label="28日 ゆんたくWaiWai 開催案内">28</span><span>29</span><span class="study-mark" aria-label="30日 スタディカフェ 開催案内">30</span><span>31</span></div></article><article class="mini-cal"><h4>8<small>月</small><span>5件</span></h4><div class="cal-grid"><span class="weekday">月</span><span class="weekday">火</span><span class="weekday">水</span><span class="weekday">木</span><span class="weekday">金</span><span class="weekday">土</span><span class="weekday">日</span><span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span><span>1</span><span>2</span><span>3</span><span class="marked" aria-label="4日 ゆんたくWaiWai 開催案内">4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><span class="marked" aria-label="11日 ゆんたくWaiWai 開催案内">11</span><span>12</span><span class="study-mark" aria-label="13日 スタディカフェ 開催案内">13</span><span>14</span><span>15</span><span>16</span><span>17</span><span class="marked" aria-label="18日 ゆんたくWaiWai 開催案内">18</span><span>19</span><span class="study-mark" aria-label="20日 スタディカフェ 開催案内">20</span><span>21</span><span>22</span><span>23</span><span>24</span><span>25</span><span>26</span><span>27</span><span>28</span><span>29</span><span>30</span><span>31</span></div></article><article class="mini-cal"><h4>9<small>月</small><span>9件</span></h4><div class="cal-grid"><span class="weekday">月</span><span class="weekday">火</span><span class="weekday">水</span><span class="weekday">木</span><span class="weekday">金</span><span class="weekday">土</span><span class="weekday">日</span><span aria-hidden="true"></span><span class="marked" aria-label="1日 ゆんたくWaiWai 開催案内">1</span><span>2</span><span class="study-mark" aria-label="3日 スタディカフェ 開催案内">3</span><span>4</span><span>5</span><span>6</span><span>7</span><span class="marked" aria-label="8日 ゆんたくWaiWai 開催案内">8</span><span>9</span><span class="study-mark" aria-label="10日 スタディカフェ 開催案内">10</span><span>11</span><span>12</span><span>13</span><span>14</span><span class="marked" aria-label="15日 ゆんたくWaiWai 開催案内">15</span><span>16</span><span class="study-mark" aria-label="17日 スタディカフェ 開催案内">17</span><span>18</span><span>19</span><span>20</span><span>21</span><span class="marked" aria-label="22日 ゆんたくWaiWai 開催案内">22</span><span>23</span><span class="study-mark" aria-label="24日 スタディカフェ 開催案内">24</span><span>25</span><span>26</span><span>27</span><span>28</span><span class="marked" aria-label="29日 ゆんたくWaiWai 開催案内">29</span><span>30</span></div></article><article class="mini-cal"><h4>10<small>月</small><span>8件</span></h4><div class="cal-grid"><span class="weekday">月</span><span class="weekday">火</span><span class="weekday">水</span><span class="weekday">木</span><span class="weekday">金</span><span class="weekday">土</span><span class="weekday">日</span><span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span><span class="study-mark" aria-label="1日 スタディカフェ 開催案内">1</span><span>2</span><span>3</span><span>4</span><span>5</span><span class="marked" aria-label="6日 ゆんたくWaiWai 開催案内">6</span><span>7</span><span class="study-mark" aria-label="8日 スタディカフェ 開催案内">8</span><span>9</span><span>10</span><span>11</span><span>12</span><span class="marked" aria-label="13日 ゆんたくWaiWai 開催案内">13</span><span>14</span><span class="study-mark" aria-label="15日 スタディカフェ 開催案内">15</span><span>16</span><span>17</span><span>18</span><span>19</span><span class="marked" aria-label="20日 ゆんたくWaiWai 開催案内">20</span><span>21</span><span class="study-mark" aria-label="22日 スタディカフェ 開催案内">22</span><span>23</span><span>24</span><span>25</span><span>26</span><span class="marked" aria-label="27日 ゆんたくWaiWai 開催案内">27</span><span>28</span><span>29</span><span>30</span><span>31</span></div></article><article class="mini-cal"><h4>11<small>月</small><span>6件</span></h4><div class="cal-grid"><span class="weekday">月</span><span class="weekday">火</span><span class="weekday">水</span><span class="weekday">木</span><span class="weekday">金</span><span class="weekday">土</span><span class="weekday">日</span><span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span><span>1</span><span>2</span><span class="marked" aria-label="3日 ゆんたくWaiWai 開催案内">3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span class="marked" aria-label="10日 ゆんたくWaiWai 開催案内">10</span><span>11</span><span>12</span><span>13</span><span>14</span><span>15</span><span>16</span><span class="marked" aria-label="17日 ゆんたくWaiWai 開催案内">17</span><span>18</span><span class="marked" aria-label="19日 ゆんたくWaiWai 開催案内">19</span><span>20</span><span>21</span><span>22</span><span>23</span><span class="marked" aria-label="24日 ゆんたくWaiWai 開催案内">24</span><span>25</span><span class="study-mark" aria-label="26日 スタディカフェ 開催案内">26</span><span>27</span><span>28</span><span>29</span><span>30</span></div></article><article class="mini-cal"><h4>12<small>月</small><span>1件</span></h4><div class="cal-grid"><span class="weekday">月</span><span class="weekday">火</span><span class="weekday">水</span><span class="weekday">木</span><span class="weekday">金</span><span class="weekday">土</span><span class="weekday">日</span><span aria-hidden="true"></span><span class="marked" aria-label="1日 ゆんたくWaiWai 開催案内">1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span><span>13</span><span>14</span><span>15</span><span>16</span><span>17</span><span>18</span><span>19</span><span>20</span><span>21</span><span>22</span><span>23</span><span>24</span><span>25</span><span>26</span><span>27</span><span>28</span><span>29</span><span>30</span><span>31</span></div></article></div></details></div><h3>事後の記録で確認できた活動</h3><ul><li>5月26日：ゆんたくWaiWaiの交流の事後報告が残っています。</li><li>6月2日：福祉関係者による自主的な意見交換が行われたことが記録されています。</li><li>11月3日：心理講座の練習に参加者が協力したことが記録されています。</li></ul><p>スタディカフェの個別開催結果と参加人数は確認できていません。</p></section><section id="participation"><h2>職業訓練・社会参加の取り組み</h2><div class="programs"><article class="program"><h3>Cafe LUANAでの雑貨販売</h3><p>Cafe LUANAの場を活用して雑貨販売などを行っています。販売活動を通じて仕事を経験し、社会とのつながりや活躍の機会を広げる取り組みです。</p></article><article class="program"><h3>文芸フリマ</h3><p>創作や作品の展示・販売、イベント運営への参加を通じ、今後も社会参加の機会創出事業として取り組んでいきます。</p></article></div></section><section><h2 data-num="04 / ABOUT THIS RECORD">記録の取り扱い</h2><p>法人設立前やCafe LUANA・地域の方々の自主活動を、くらくサポート単独の法人実績としては集計していません。</p><p>参照資料：2023年の記録、2024年の広報記録、開催予定記録、2026年12月2日付活動実績報告書の原案。</p></section></div></details></section>
+
+        <!-- 法人概要 -->
+        <section id="profile" class="plain-section">
+            <h2 class="section-title">法人概要</h2>
+            <dl class="profile-list">
+                <div><dt>名称</dt><dd>一般社団法人くらくサポート</dd></div>
+                <div><dt>設立</dt><dd>2025年10月23日</dd></div>
+                <div><dt>代表理事</dt><dd>赤嶺 睦夫</dd></div>
+                <div><dt>理事</dt><dd>佐渡山 要、金城 宏明</dd></div>
+                <div><dt>監事</dt><dd>迎里 崇雅</dd></div>
+                <div><dt>所在地</dt><dd>〒901-0201 沖縄県豊見城市真玉橋182-1F</dd></div>
+                <div><dt>事業内容</dt><dd>交流促進、職業訓練、社会参画支援 等</dd></div>
+            </dl>
+            <div id="mission">
+                <h3>私たちの目的</h3>
+                <p>
+                当法人は、<strong class="highlight">サポートを必要としている人、自分の知識や経験を増やしたい人、または提供したい人、自分の活躍の場を探している、または活躍したいと思っている人</strong>に、生活の質向上を目指す幅広いサポートの提供と、次のステップに進むための新たな挑戦を支援し、<strong class="highlight">豊かな生活の実現をサポートすること</strong>を目的とします。
+            </p>
+            </div>
+        </section>
+
+        <section id="services" class="plain-section">
+            <h2 class="section-title">私たちの事業内容</h2>
+            <ul class="service-list">
+                <li><h3>交流促進事業</h3><p>知識や経験を共有し合い、仲間とのつながりを作るための活動です。</p><p class="service-example">具体的な活動：くらくサロン、子育てセミナー、ゆんたくWaiWai、スタディカフェ、サンレレ教室、健康麻雀カフェ</p><figure class="service-seminar"><img src="./assets/luana/parenting-seminar.webp?v=2" alt="子育てミニセミナーの開催報告。会場での交流や講座の様子を紹介した画像。" width="192" height="186" loading="lazy" decoding="async"><figcaption>子育てミニセミナーの開催報告（表示部分をAIで補修）</figcaption></figure></li>
+                <li><h3>職業訓練事業</h3><p>様々な体験を通じて自分の可能性を発見し、活躍の場を広げるためのサポートです。</p><p class="service-example">具体的な活動：Cafe LUANAでの雑貨販売、ワンコインAI勉強会</p></li>
+                <li><h3>社会参加の機会創出事業</h3><p>人と社会との繋がりを深めるための、社会に参加する機会を作ります。</p><p class="service-example">具体的な活動：文芸フリマ（今後の取り組み）、Cafe LUANAでの雑貨販売</p><figure class="luana-gallery"><div class="luana-photos"><img src="./assets/luana/luana-01.webp" alt="木の棚に並べられた小さな手作りの雑貨" width="480" height="480" loading="lazy" decoding="async"><img src="./assets/luana/luana-02.webp" alt="テーブルに展示された手作りアクセサリー" width="480" height="480" loading="lazy" decoding="async"><img src="./assets/luana/luana-03.webp" alt="花の絵柄などが付いた布製バッグ" width="480" height="480" loading="lazy" decoding="async"><img src="./assets/luana/luana-04.webp" alt="花飾りや編み物などのハンドメイド作品" width="480" height="480" loading="lazy" decoding="async"><img src="./assets/luana/luana-05.webp" alt="棚に並べられた植物や手作り雑貨" width="480" height="480" loading="lazy" decoding="async"></div><figcaption>雑貨販売・ハンドメイドマルシェの参考画像（元の写真をAIで補修しています）</figcaption></figure></li>
+                <li><h3>その他必要な事業</h3><p>上記の目的を達成するために必要な、その他の活動を行います。</p></li>
+            </ul>
+        </section>
+
+        <!-- 情報公開 -->
+        <section id="governance" class="plain-section">
+            <h2 class="section-title">情報公開</h2>
+            <p>現在公開している定款の掲載条文を章ごとに確認できます（全条文ではありません）。</p><div class="statute-chapters"><details><summary>第1章 総則</summary><div class="statute-content">
+        <div class="article">
+            <span class="article-title">第1条（名称）</span>
+            当法人は、一般社団法人くらくサポートと称する。
+        </div>
+        <div class="article">
+            <span class="article-title">第2条（主たる事務所）</span>
+            当法人は、主たる事務所を沖縄県豊見城市に置く。
+        </div>
+
+        </div></details><details><summary>第2章 目的および事業</summary><div class="statute-content">
+        <div class="article">
+            <span class="article-title">第3条（目的）</span>
+            当法人は、サポートを必要としている人、自分の知識や経験を増やしたい人、または提供したい人、自分の活躍の場を探している、または活躍したいと思っている人に、生活の質向上を目指す幅広いサポートの提供と、次のステップに進むための新たな挑戦を支援し、豊かな生活の実現をサポートすることを目的とする。
+        </div>
+        <div class="article">
+            <span class="article-title">第4条（事業）</span>
+            当法人は、前条の目的を達成するため、次の事業を行う。
+            <div class="clause">1. 交流促進事業、職業訓練事業、社会参画の機会創出事業等</div>
+            <div class="clause">2. 地域活性化およびコミュニティ形成の支援に関する事業</div>
+            <div class="clause">3. 各種セミナー、講演会、イベント等の企画および運営に関する事業</div>
+            <div class="clause">4. 前各号に掲げる事業に附帯または関連する事業</div>
+        </div>
+
+        </div></details><details><summary>第3章 会員</summary><div class="statute-content">
+        <div class="article">
+            <span class="article-title">第5条（法人の構成員）</span>
+            当法人に次の会員を置く。
+            <div class="clause">(1) 正会員：当法人の目的等に賛同して入会した個人または団体</div>
+            <div class="clause">(2) 賛助会員：当法人の事業を援助するために入会した個人または団体</div>
+            2 前項の会員のうち正会員をもって社員とする。
+        </div>
+
+        </div></details><details><summary>第4章 社員総会</summary><div class="statute-content">
+        <div class="article">
+            <span class="article-title">第11条（構成）</span>
+            社員総会は、すべての正会員をもって構成する。
+        </div>
+        <div class="article">
+            <span class="article-title">第13条（開催）</span>
+            社員総会は、定時社員総会として毎事業年度終了後3か月以内に1回開催する。
+        </div>
+
+        </div></details><details><summary>第5章 役員</summary><div class="statute-content">
+        <div class="article">
+            <span class="article-title">第16条（役員の設置）</span>
+            当法人に、次の役員を置く。
+            <div class="clause">(1) 理事 3名以上</div>
+            <div class="clause">(2) 監事 1名以上</div>
+        </div>
+        <div class="article">
+            <span class="article-title">第20条（役員の任期）</span>
+            理事の任期は、選任後2年以内に終了する事業年度の定時社員総会の終結の時までとする。
+        </div>
+
+        </div></details><details><summary>第6章 理事会</summary><div class="statute-content">
+        <div class="article">
+            <span class="article-title">第21条（構成）</span>
+            当法人に理事会を置く。理事会は、すべての理事をもって構成する。
+        </div>
+
+        </div></details><details><summary>第7章 資産および会計</summary><div class="statute-content">
+        <div class="article">
+            <span class="article-title">第24条（事業年度）</span>
+            当法人の事業年度は、毎年7月1日に始まり翌年6月30日に終わる。
+        </div>
+
+        </div></details><details><summary>第8章 附則</summary><div class="statute-content">
+        <div class="article">
+            <span class="article-title">第27条（設立時の役員）</span>
+            設立時代表理事：赤嶺 睦夫（住所：略）<br>
+            設立時理事：赤嶺 睦夫、佐渡山 要、金城 宏明（住所：略）<br>
+            設立時監事：迎里 崇雅（住所：略）
+        </div>
+        <div class="article">
+            <span class="article-title">第28条（設立時社員）</span>
+            設立時社員：赤嶺 睦夫、佐渡山 要、金城 宏明
+        </div>
+
+        </div></details></div><ul class="document-list">
+                <li><a href="./kuraku-teikan-text.html">定款（掲載条文一覧）<span aria-hidden="true">›</span></a></li>
+                <li><a href="./kuraku-teikan-slides.html">定款（スライド版）<span aria-hidden="true">›</span></a></li>
+            </ul>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <nav class="footer-nav">
+            <a href="./index.html">🏠 トップ</a>
+            <a href="./easy.html">🌸 やさしい版</a>
+            <a href="#annual-schedule">📅 予定</a>
+            <a href="./sitemap.html">🗺️ 地図</a>
+        </nav>
+        <div style="color: #4A4A4A; font-size: 0.8rem;">&copy; 2025 一般社団法人くらくサポート</div>
+    </footer>
+<script>
+(function(){
+  const hydrate = async function(fold){
+    if(fold.dataset.loaded || fold.dataset.loading) return;
+    const box=fold.querySelector('[data-content]');
+    fold.dataset.loading='true';
+    // The initial HTML is a usable snapshot even without JavaScript. Refresh from the original page on first open.
+    try{
+      const res=await fetch(fold.dataset.source,{cache:'no-cache'});
+      if(!res.ok) throw new Error('Unable to load');
+      const doc=new DOMParser().parseFromString(await res.text(),'text/html');
+      const frag=document.createDocumentFragment();
+      if(fold.id==='annual-schedule'){
+        const table=doc.querySelector('.schedule-table');
+        if(!table)throw new Error('Schedule missing');
+        const year=doc.querySelector('main > p');if(year){const p=document.createElement('p');p.className='schedule-year';p.textContent=year.textContent;frag.append(p);}
+        const list=document.createElement('ul');list.className='schedule-periods';
+        table.querySelectorAll('tbody tr').forEach(row=>{
+          const cells=row.querySelectorAll('td');if(cells.length!==3)return;
+          const li=document.createElement('li'),month=document.createElement('div'),dl=document.createElement('dl');
+          month.className='schedule-month';month.textContent=cells[0].textContent;
+          ['運営活動','ガバナンス'].forEach((label,i)=>{const dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=label;dd.append(...Array.from(cells[i+1].childNodes,n=>document.importNode(n,true)));dl.append(dt,dd);});
+          li.append(month,dl);list.append(li);
+        });
+        if(!list.children.length)throw new Error('Schedule empty');frag.append(list);
+      }else{
+        const main=doc.querySelector('main');if(!main||!main.querySelector('.calendar-feature'))throw new Error('Archive missing');
+        main.querySelectorAll(':scope > nav, .back').forEach(n=>n.remove());
+        Array.from(main.children).forEach(n=>frag.append(document.importNode(n,true)));
+      }
+      // Preserve native details state if a reader opens a monthly calendar while loading.
+      const oldDetails=Array.from(box.querySelectorAll('details'));
+      Array.from(frag.querySelectorAll('details')).forEach((d,i)=>{if(oldDetails[i]?.open)d.open=true;});
+      box.replaceChildren(frag);fold.dataset.loaded='true';
+    }catch(e){if(!box.querySelector('.refresh-note')){const status=document.createElement('p');status.className='refresh-note';status.setAttribute('role','status');status.textContent='最新情報を取得できなかったため、保存済みの内容を表示しています。';box.prepend(status);}}
+    finally{delete fold.dataset.loading;}
+  };
+  document.querySelectorAll('details[data-source]').forEach(fold=>{
+    fold.addEventListener('toggle',()=>{if(fold.open)hydrate(fold);});
+    if(fold.open)hydrate(fold);
+  });
+  function reveal(){const el=document.getElementById(location.hash.slice(1));if(el&&el.matches('details')){el.open=true;if(el.dataset.source)hydrate(el);}}
+  window.addEventListener('hashchange',reveal);reveal();
+})();
+</script><script id="participation-navigation-script">
+(function(){
+  const list=document.getElementById('support-choices'),grid=document.getElementById('participation-activities'),reset=document.getElementById('participation-reset'),status=document.getElementById('participation-result');
+  if(!list||!grid||!reset||!status)return;
+  const rows=Array.from(list.children),cards=Array.from(grid.children),buttons=[];
+  let selected=-1;
+  function select(index){
+    selected=index;
+    const row=rows[index],ids=row?row.dataset.activities.split(' '):null;
+    buttons.forEach((button,i)=>{button.setAttribute('aria-pressed',String(i===index));button.querySelector('.support-choice-mark').textContent=i===index?'✓':'';});
+    let count=0;
+    cards.forEach(card=>{card.hidden=!!ids&&!ids.includes(card.id.replace('program-',''));if(!card.hidden)count++;});
+    grid.classList.toggle('is-filtered',index>=0);
+    reset.disabled=index<0;
+    status.textContent=row?buttons[index].querySelector('.support-choice-title').textContent+'に関連する活動：'+count+'件'+(row.dataset.proposal?'。持ち込み企画も歓迎しています。':'。'):'すべての活動（'+count+'件）を表示しています。';
+  }
+  rows.forEach((row,i)=>{
+    const heading=row.querySelector('h3'),desc=row.querySelector('p');
+    if(!heading||!desc)return;
+    const button=document.createElement('button');button.type='button';button.className='support-choice';button.setAttribute('aria-pressed','false');button.setAttribute('aria-controls','participation-activities');
+    const marker=document.createElement('span');marker.className='support-choice-mark';marker.setAttribute('aria-hidden','true');
+    const copy=document.createElement('span');copy.className='support-choice-copy';
+    const title=document.createElement('span');title.className='support-choice-title';title.textContent=heading.textContent;
+    const description=document.createElement('span');description.className='support-choice-description';description.id='participation-desc-'+i;description.textContent=desc.textContent;
+    button.setAttribute('aria-label',title.textContent);button.setAttribute('aria-describedby',description.id);
+    copy.append(title,description);button.append(marker,copy);row.replaceChildren(button);buttons.push(button);
+    button.addEventListener('click',()=>select(selected===i?-1:i));
+  });
+  list.classList.add('is-interactive');reset.hidden=false;status.hidden=false;
+  document.getElementById('participation-instruction').hidden=false;
+  document.querySelector('#support .participation-flow').hidden=false;
+  reset.addEventListener('click',()=>select(-1));
+  select(-1);
+})();
+</script></body>
+
+</html>
