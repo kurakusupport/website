@@ -311,7 +311,23 @@ summary::-webkit-details-marker{display:none}
 </style><link rel="icon" type="image/webp" href="./kuraku-logo.webp">
 <link rel="stylesheet" href="./accessibility.css">
 <script src="./accessibility.js"></script>
-</head>
+<style id="activity-list-grid">
+#programs>h3{margin:0 0 14px;font-size:1.2rem;color:var(--ui-ink)}
+#programs .activity-grid{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--ui-line);border:1px solid var(--ui-line);border-radius:12px;overflow:hidden;margin:0;padding:0}
+#programs .activity-grid>li{padding:clamp(12px,2.5vw,22px);background:var(--ui-surface);min-width:0;overflow-wrap:anywhere;scroll-margin-top:12px}
+#programs .activity-grid>li:last-child:nth-child(odd){grid-column:1/-1}
+#programs .activity-grid h4{margin:0 0 9px;color:var(--ui-ink);font-size:1.02rem;line-height:1.5}
+#programs .activity-grid p{margin:0;font-size:1rem;line-height:1.75;color:var(--ui-body)}
+#programs .activity-grid p+p{margin:10px 0 0}
+#programs .activity-grid a{display:inline-flex;align-items:center;min-height:56px;padding:8px 0;line-height:1.45;text-decoration:underline;font-weight:700;color:var(--ui-link)}
+#programs .activity-grid>li:target{outline:3px solid var(--ui-focus);outline-offset:-5px}
+html[data-kuraku-theme]:not([data-kuraku-theme="standard"]) body #programs .activity-grid{background-color:var(--ui-line)!important}
+html[data-kuraku-theme]:not([data-kuraku-theme="standard"]) body #programs .activity-grid>li{background-color:var(--ui-surface)!important}
+@media(max-width:600px){#programs .activity-grid>li{padding:12px 10px}}
+@media(max-width:359px){#programs .activity-grid{grid-template-columns:1fr}}
+html[data-kuraku-font="large"] #programs .activity-grid,html[data-kuraku-font="largest"] #programs .activity-grid{grid-template-columns:1fr}
+@media(forced-colors:active){#programs .activity-grid>li{border:1px solid CanvasText}}
+</style></head>
 
 <body class="kuraku-home" id="page-top">
     <header><div class="home-brand"><img src="./kuraku-logo.webp" alt="" width="271" height="239"><h1><span>一般社団法人</span>くらくサポート</h1></div></header>
@@ -362,7 +378,15 @@ summary::-webkit-details-marker{display:none}
 <li><h3>活躍の場を探している人</h3><p>自分の力を試したい、新しい場所でチャレンジしたい、社会とのつながりを持ちたいと願っている方。</p></li>
 <li><h3>活躍したいと思っている人</h3><p>自分の能力を最大限に発揮し、目標を達成したいと強く願っている方。</p></li></ul>
 <p class="support-bridge">そんな皆さんのために、さまざまな活動の場を用意しています。</p>
-<div class="program-list" id="programs"><div class="program-tools"><h3>具体的な活動</h3><button type="button" class="ui-action" id="program-all" aria-controls="programs" hidden>すべて開く</button></div><details id="program-0"><summary>くらくサロン</summary><p>学校内の専門職の連携、就学支援、若者の自立支援、地域連携について意見を交わす場。</p></details><details id="program-1"><summary>子育てセミナー</summary><p>保護者の皆さんなどが学べる場。</p></details><details id="program-2"><summary>ゆんたくWaiWai</summary><p>地域の方や教育・福祉に関わる方が集まり、交流と情報交換をする場です。</p></details><details id="program-3"><summary>スタディカフェ</summary><p>資格の勉強や事務作業をしながら交流できる場です。</p></details><details id="program-4"><summary>サンレレ教室</summary><p>音楽を通じて交流する教室です。</p></details><details id="program-5"><summary>健康麻雀カフェ</summary><p>麻雀を楽しみながら交流する場です。</p></details><details id="program-6"><summary>こころのKinjo from Cafe LUANA</summary><p>心理や不登校などについての情報を配信しています。</p></details><details id="program-7"><summary>文芸フリマ</summary><p>創作活動や作品の展示・販売、イベント運営への参加を通じて、社会参加と活躍の機会を広げる取り組みです。2025年9月20日にCafe LUANAで開催された第1回沖縄文芸フリマを原点の一つとして、今後、社会参加の機会創出事業として取り組んでいきます。</p><p><a href="https://furima.ryukyu-tane.com/">沖縄文芸フリマ公式サイト</a></p></details><details id="program-8"><summary>Cafe LUANAでの雑貨販売</summary><p>Cafe LUANAの場を活用して雑貨販売などを行っています。販売活動を通じて仕事を経験し、社会とのつながりや活躍の機会を広げる職業訓練・社会参加の取り組みです。</p></details></div></section>
+<div class="program-list" id="programs"><h3>具体的な活動</h3><ul class="activity-grid"><li id="program-0"><h4>くらくサロン</h4><p>学校内の専門職の連携、就学支援、若者の自立支援、地域連携について意見を交わす場。</p></li>
+<li id="program-1"><h4>子育てセミナー</h4><p>保護者の皆さんなどが学べる場。</p></li>
+<li id="program-2"><h4>ゆんたくWaiWai</h4><p>地域の方や教育・福祉に関わる方が集まり、交流と情報交換をする場です。</p></li>
+<li id="program-3"><h4>スタディカフェ</h4><p>資格の勉強や事務作業をしながら交流できる場です。</p></li>
+<li id="program-4"><h4>サンレレ教室</h4><p>音楽を通じて交流する教室です。</p></li>
+<li id="program-5"><h4>健康麻雀カフェ</h4><p>麻雀を楽しみながら交流する場です。</p></li>
+<li id="program-6"><h4>こころのKinjo from Cafe LUANA</h4><p>心理や不登校などについての情報を配信しています。</p></li>
+<li id="program-7"><h4>文芸フリマ</h4><p>創作活動や作品の展示・販売、イベント運営への参加を通じて、社会参加と活躍の機会を広げる取り組みです。2025年9月20日にCafe LUANAで開催された第1回沖縄文芸フリマを原点の一つとして、今後、社会参加の機会創出事業として取り組んでいきます。</p><p><a href="https://furima.ryukyu-tane.com/">沖縄文芸フリマ公式サイト</a></p></li>
+<li id="program-8"><h4>Cafe LUANAでの雑貨販売</h4><p>Cafe LUANAの場を活用して雑貨販売などを行っています。販売活動を通じて仕事を経験し、社会とのつながりや活躍の機会を広げる職業訓練・社会参加の取り組みです。</p></li></ul></div></section>
 
         <a class="page-top" href="#page-top"><span aria-hidden="true">↑</span> ページの先頭へ</a>
         <!-- 私たちの事業内容 -->
