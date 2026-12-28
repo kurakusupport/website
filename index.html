@@ -323,7 +323,14 @@ summary::-webkit-details-marker{display:none}
 #programs .activity-grid>li:target{outline:3px solid #DFA16D;outline-offset:-5px}
 @media(max-width:600px){#programs .activity-grid>li{padding:12px 10px}.kuraku-brand{gap:12px}.kuraku-brand img{width:72px}}
 @media(max-width:359px){#programs .activity-grid{grid-template-columns:1fr}.kuraku-brand{flex-direction:column}.kuraku-brand h1{text-align:center}}
-</style><link rel="icon" type="image/webp" href="./kuraku-logo.webp"><style id="logo-transparent">img[src="./kuraku-logo.webp"]{filter:url(#kuraku-logo-white-transparent);background:transparent!important;border-radius:0!important}</style></head>
+</style><link rel="icon" type="image/webp" href="./kuraku-logo.webp"><style id="logo-transparent">img[src="./kuraku-logo.webp"]{filter:url(#kuraku-logo-white-transparent);background:transparent!important;border-radius:0!important}</style><style id="service-blocks">
+#services .service-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;border:0;margin:0}
+#services .service-list>li{position:relative;min-width:0;box-sizing:border-box;background:#FFFCF3;border:1px solid #E4DCC4;border-top:4px solid #F5E8A0;border-radius:12px;padding:20px;overflow-wrap:anywhere}
+#services .service-list h3{font-size:1.1rem;line-height:1.55;margin:0 0 9px;color:#1F2A30}
+#services .service-list p{font-size:1rem;line-height:1.75}
+#services .service-list .service-example{font-size:.92rem;margin-top:12px;padding:9px 10px;border:0;border-radius:6px;background:#FFF7DB;color:#4A4A4A}
+@media(max-width:520px){#services .service-list{grid-template-columns:1fr;gap:10px}#services .service-list>li{padding:16px}}
+</style></head>
 
 <body>
 <svg aria-hidden="true" focusable="false" width="0" height="0" style="position:absolute;width:0;height:0;pointer-events:none" xmlns="http://www.w3.org/2000/svg"><defs><filter id="kuraku-logo-white-transparent" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  -1 -1 -1 0 3" result="keyed"/><feComposite in="keyed" in2="SourceGraphic" operator="in"/></filter></defs></svg>
